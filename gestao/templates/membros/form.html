@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>{% if membro %}Editar Membro{% else %}Cadastrar Novo Membro{% endif %}</h1>
+  <hr>
+
+  <form method="POST" action="{% if membro %}{% url 'editar_membro' membro.id %}{% else %}{% url 'cadastrar_membro' %}{% endif %}">
+    {% csrf_token %} <div class="mb-3">
+      <label for="nome_completo" class="form-label">Nome Completo</label>
+      <input type="text" class="form-control" id="nome_completo" name="nome_completo" value="{{ membro.nome_completo }}" required>
+    </div>
+    
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="email" name="email" value="{{ membro.email }}">
+    </div>
+
+    <div class="mb-3">
+        <label for="telefone" class="form-label">Telefone</label>
+        <input type="text" class="form-control" id="telefone" name="telefone" value="{{ membro.telefone }}">
+    </div>
+
+    <div class="mb-3">
+        <label for="endereco" class="form-label">Endereço</label>
+        <input type="text" class="form-control" id="endereco" name="endereco" value="{{ membro.endereco }}">
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="data_nascimento" class="form-label">Data de Nascimento</label>
+            <input type="date" class="form-control" id="data_nascimento" name="data_nascimento" value="{{ membro.data_nascimento|date:'Y-m-d' }}">
+        </div>
+        <div class="col-md-6 mb-3">
+            <label for="data_conversao" class="form-label">Data de Conversão</label>
+            <input type="date" class="form-control" id="data_conversao" name="data_conversao" value="{{ membro.data_conversao|date:'Y-m-d' }}">
+        </div>
+    </div>
+    
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a href="{% url 'lista_membros' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+{% endblock %}

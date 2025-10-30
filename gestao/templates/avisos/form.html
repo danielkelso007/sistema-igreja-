@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>{% if aviso %}Editar Aviso{% else %}Cadastrar Novo Aviso{% endif %}</h1>
+  <hr>
+
+  <form method="POST" action="{% if aviso %}{% url 'editar_aviso' aviso.id %}{% else %}{% url 'cadastrar_aviso' %}{% endif %}">
+    {% csrf_token %}
+    
+    <div class="mb-3">
+        <label for="titulo" class="form-label">Título do Aviso</label>
+        <input type="text" class="form-control" id="titulo" name="titulo" value="{{ aviso.titulo }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="conteudo" class="form-label">Conteúdo</label>
+        <textarea class="form-control" id="conteudo" name="conteudo" rows="5" required>{{ aviso.conteudo }}</textarea>
+    </div>
+    
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a href="{% url 'lista_avisos' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>{% if evento %}Editar Evento{% else %}Cadastrar Novo Evento{% endif %}</h1>
+  <hr>
+
+  <form method="POST" action="{% if evento %}{% url 'editar_evento' evento.id %}{% else %}{% url 'cadastrar_evento' %}{% endif %}">
+    {% csrf_token %}
+    
+    <div class="row">
+        <div class="col-md-8 mb-3">
+            <label for="nome" class="form-label">Nome do Evento</label>
+            <input type="text" class="form-control" id="nome" name="nome" value="{{ evento.nome }}" required>
+        </div>
+        <div class="col-md-2 mb-3">
+            <label for="data" class="form-label">Data</label>
+            <input type="date" class="form-control" id="data" name="data" value="{{ evento.data|date:'Y-m-d' }}" required>
+        </div>
+        <div class="col-md-2 mb-3">
+            <label for="horario" class="form-label">Horário</label>
+            <input type="text" class="form-control" id="horario" name="horario" value="{{ evento.horario }}" required>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label for="descricao" class="form-label">Descrição</label>
+        <textarea class="form-control" id="descricao" name="descricao" rows="3">{{ evento.descricao }}</textarea>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label for="dirigente" class="form-label">Dirigente</label>
+            <input type="text" class="form-control" id="dirigente" name="dirigente" value="{{ evento.dirigente }}">
+        </div>
+        <div class="col-md-4 mb-3">
+            <label for="pregador" class="form-label">Pregador</label>
+            <input type="text" class="form-control" id="pregador" name="pregador" value="{{ evento.pregador }}">
+        </div>
+        <div class="col-md-4 mb-3">
+            <label for="louvor" class="form-label">Louvor</label>
+            <input type="text" class="form-control" id="louvor" name="louvor" value="{{ evento.louvor }}">
+        </div>
+    </div>
+    
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a href="{% url 'lista_eventos' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+{% endblock %}

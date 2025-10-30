@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+{# Bloco de Boas-Vindas #}
+<div class="p-5 mb-4 bg-light rounded-3 text-center">
+    <div class="container-fluid py-5">
+      <h1 class="display-5 fw-bold">Assembléia de Deus</h1>
+      <p class="fs-4">Bem-vindo ao Site Oficial</p>
+    </div>
+</div>
+
+{# Bloco com os links para redes sociais #}
+<div class="row align-items-md-stretch">
+    <div class="col-md-6 mb-4">
+        {# ATUALIZADO: As classes do card foram alteradas para combinar com o da direita #}
+        <div class="h-100 p-5 bg-light border rounded-3">
+            <h2>Siga a nossa Igreja</h2>
+            <p>Fique por dentro de todos os nossos eventos, cultos e mensagens através da nossa página oficial no Instagram.</p>
+            {# ATUALIZADO: A classe do botão também foi ajustada para fundos claros #}
+            <a href="https://www.instagram.com/iead.santaluz/" target="_blank" class="btn btn-outline-secondary" type="button">
+                <i class="fab fa-instagram"></i> Acessar Instagram
+            </a>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="h-100 p-5 bg-light border rounded-3">
+            <h2>União de Mocidade da Assembléia de Deus Campo Norte</h2>
+            <p>Venha fazer parte da nossa rede de jovens! Conecte-se, participe dos nossos encontros e siga-nos no Instagram.</p>
+            <a href="https://www.instagram.com/umadcn_norte/" target="_blank" class="btn btn-outline-secondary" type="button">
+                <i class="fab fa-instagram"></i> Acessar Instagram
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

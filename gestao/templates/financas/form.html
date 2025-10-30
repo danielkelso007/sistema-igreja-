@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>{% if lancamento %}Editar Lançamento{% else %}Novo Lançamento Financeiro{% endif %}</h1>
+  <hr>
+
+  <form method="POST" action="{% if lancamento %}{% url 'editar_lancamento' lancamento.id %}{% else %}{% url 'cadastrar_lancamento' %}{% endif %}">
+    {% csrf_token %}
+    
+    <div class="mb-3">
+        <label for="descricao" class="form-label">Descrição</label>
+        <input type="text" class="form-control" id="descricao" name="descricao" value="{{ lancamento.descricao }}" required>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label for="tipo" class="form-label">Tipo de Lançamento</label>
+            <select class="form-select" id="tipo" name="tipo" required>
+                <option value="">Selecione...</option>
+                <option value="entrada" {% if lancamento.tipo == 'entrada' %}selected{% endif %}>Entrada</option>
+                <option value="saida" {% if lancamento.tipo == 'saida' %}selected{% endif %}>Saída (Despesa)</option>
+            </select>
+        </div>
+
+        <div class="col-md-4 mb-3" id="campo-categoria" style="display: none;">
+            <label for="categoria" class="form-label">Categoria da Entrada</label>
+            <select class="form-select" id="categoria" name="categoria">
+                <option value="dizimo" {% if lancamento.categoria == 'dizimo' %}selected{% endif %}>Dízimo</option>
+                <option value="oferta" {% if lancamento.categoria == 'oferta' %}selected{% endif %}>Oferta</option>
+                <option value="outro_e" {% if lancamento.categoria == 'outro_e' %}selected{% endif %}>Outra Entrada</option>
+            </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label for="valor" class="form-label">Valor (R$)</label>
+            <input type="number" step="0.01" class="form-control" id="valor" name="valor" value="{{ lancamento.valor }}" required>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label for="data" class="form-label">Data do Lançamento</label>
+            <input type="date" class="form-control" id="data" name="data" value="{{ lancamento.data|date:'Y-m-d' }}" required>
+        </div>
+    </div>
+    
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a href="{% url 'lista_financas' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+{% endblock %}
+
+{% block javascript %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const tipoSelect = document.getElementById('tipo');
+    const categoriaField = document.getElementById('campo-categoria');
+    const categoriaSelect = document.getElementById('categoria');
+
+    // Função para mostrar/esconder o campo de categoria
+    function toggleCategoriaField() {
+        if (tipoSelect.value === 'entrada') {
+            categoriaField.style.display = 'block';
+            categoriaSelect.required = true;
+        } else {
+            categoriaField.style.display = 'none';
+            categoriaSelect.required = false;
+        }
+    }
+
+    // Executa a função quando a página carrega (para o caso de edição)
+    toggleCategoriaField();
+
+    // Executa a função toda vez que o tipo de lançamento muda
+    tipoSelect.addEventListener('change', toggleCategoriaField);
+});
+</script>
+{% endblock %}
